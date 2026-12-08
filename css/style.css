@@ -1,0 +1,617 @@
+/* ==========================================================
+   Praxis Dr. Inna Tagowzew — style.css
+   Палитра:
+   --green        фирменный зелёный (как в логотипе)
+   --green-dark   тёмный зелёный для заголовков и футера
+   --green-tint   очень светлый зелёный для фонов
+   --ink          основной текст
+   --muted        второстепенный текст
+   --line         тонкие линии и рамки
+========================================================== */
+
+:root{
+    --green:#009640;
+    --green-dark:#0b5a33;
+    --green-tint:#eef6f1;
+    --ink:#1f2d26;
+    --muted:#5d6d64;
+    --line:#dce7e0;
+    --bg:#ffffff;
+    --bg-soft:#f6f9f7;
+    --radius:12px;
+    --shadow:0 1px 2px rgba(15,50,30,.06), 0 8px 24px rgba(15,50,30,.07);
+}
+
+/* ==========================
+   RESET / BASE
+========================== */
+
+*,
+*::before,
+*::after{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+    scroll-padding-top:100px; /* чтобы заголовок не прятался под шапкой */
+}
+
+body{
+    font-family:'Segoe UI','Helvetica Neue',Arial,sans-serif;
+    font-size:1rem;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+}
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+a{
+    color:var(--green-dark);
+    text-decoration:none;
+}
+
+a:focus-visible,
+.btn:focus-visible{
+    outline:3px solid #7fd0a3;
+    outline-offset:3px;
+    border-radius:6px;
+}
+
+/* ==========================
+   LAYOUT
+========================== */
+
+.container{
+    width:90%;
+    max-width:1140px;
+    margin:0 auto;
+}
+
+.section{
+    padding:88px 0;
+}
+
+.section.light{
+    background:var(--bg-soft);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+}
+
+/* ==========================
+   TYPOGRAPHY
+========================== */
+
+h1{
+    font-size:clamp(2.1rem, 4.2vw, 3.1rem);
+    line-height:1.15;
+    letter-spacing:-0.015em;
+    font-weight:700;
+    color:var(--green-dark);
+    margin-bottom:10px;
+}
+
+h2{
+    font-size:clamp(1.6rem, 2.6vw, 2.1rem);
+    line-height:1.25;
+    font-weight:700;
+    color:var(--green-dark);
+    margin-bottom:40px;
+    padding-bottom:16px;
+    position:relative;
+}
+
+/* короткая зелёная линия под заголовком раздела */
+.section h2::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:48px;
+    height:3px;
+    border-radius:3px;
+    background:var(--green);
+}
+
+h3{
+    font-size:1.1rem;
+    font-weight:600;
+    color:var(--ink);
+    margin-bottom:10px;
+}
+
+/* ==========================
+   HEADER
+========================== */
+
+.header{
+    background:var(--green-tint); /* тот же цвет, что и верх блока hero: без шва */
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.header .container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    padding:12px 0;
+}
+
+.logo img{
+    height:58px;
+    width:auto;
+    mix-blend-mode:multiply; /* белый фон логотипа становится цветом шапки */
+}
+
+nav ul{
+    display:flex;
+    gap:6px;
+    list-style:none;
+}
+
+nav a{
+    display:block;
+    padding:9px 16px;
+    border-radius:8px;
+    color:var(--ink);
+    font-weight:600;
+    font-size:.95rem;
+    transition:background .2s, color .2s;
+}
+
+nav a:hover{
+    background:var(--green-tint);
+    color:var(--green-dark);
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.hero{
+    background:
+        linear-gradient(180deg, var(--green-tint) 0%, #ffffff 100%);
+    padding:72px 0 80px;
+}
+
+.hero-content{
+    display:flex;
+    align-items:center;
+    gap:64px;
+}
+
+.hero-text,
+.hero-image{
+    flex:1;
+    min-width:0;
+}
+
+.hero h2{
+    /* в hero это подзаголовок, а не заголовок раздела */
+    font-size:1.25rem;
+    font-weight:500;
+    color:var(--muted);
+    margin-bottom:20px;
+    padding-bottom:0;
+}
+
+.hero h2::after{
+    display:none;
+}
+
+.hero-text > p{
+    max-width:52ch;
+    color:var(--muted);
+    font-size:1.05rem;
+    margin-bottom:28px;
+}
+
+.badge{
+    display:inline-block;
+    padding:6px 14px;
+    background:#ffffff;
+    color:var(--green-dark);
+    border:1px solid var(--line);
+    border-radius:999px;
+    font-size:.88rem;
+    font-weight:600;
+    margin-bottom:22px;
+}
+
+.hero-contact{
+    margin-bottom:28px;
+}
+
+.hero-contact p{
+    color:var(--ink);
+    margin-bottom:6px;
+    max-width:none;
+    font-size:1rem;
+}
+
+.hero-contact a{
+    font-weight:600;
+}
+
+.hero-contact a:hover{
+    text-decoration:underline;
+}
+
+.hero-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+}
+
+.hero-image img{
+    width:100%;
+    aspect-ratio:4 / 3;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:var(--shadow);
+}
+
+/* ==========================
+   BUTTONS
+========================== */
+
+.btn{
+    display:inline-block;
+    padding:13px 28px;
+    background:var(--green);
+    color:#ffffff;
+    border:2px solid var(--green);
+    border-radius:10px;
+    font-weight:600;
+    font-size:1rem;
+    transition:background .2s, border-color .2s, color .2s;
+}
+
+.btn:hover{
+    background:var(--green-dark);
+    border-color:var(--green-dark);
+}
+
+.btn-outline{
+    background:transparent;
+    color:var(--green-dark);
+    border-color:var(--green);
+}
+
+.btn-outline:hover{
+    background:var(--green);
+    border-color:var(--green);
+    color:#ffffff;
+}
+
+/* ==========================
+   INFO BAR
+========================== */
+
+.info-bar{
+    background:var(--green-dark);
+    color:#ffffff;
+    padding:28px 0;
+}
+
+.info-bar .container{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:0;
+}
+
+.info-box{
+    padding:6px 28px;
+    border-left:1px solid rgba(255,255,255,.22);
+}
+
+.info-box:first-child{
+    border-left:0;
+    padding-left:0;
+}
+
+.info-box h3{
+    color:#ffffff;
+    font-size:.95rem;
+    font-weight:600;
+    margin-bottom:2px;
+    opacity:.8;
+}
+
+.info-box p{
+    font-size:1.1rem;
+    font-weight:600;
+}
+
+/* ==========================
+   CARDS
+========================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:20px;
+}
+
+.card{
+    background:#ffffff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:26px 26px 24px;
+}
+
+.card h3{
+    color:var(--green-dark);
+}
+
+.card p{
+    color:var(--muted);
+    font-size:.97rem;
+}
+
+/* Leistungen: компактные карточки с зелёной меткой слева */
+#leistungen .card{
+    padding:18px 22px;
+    border-left:4px solid var(--green);
+    font-weight:600;
+    color:var(--ink);
+}
+
+/* ==========================
+   SPRECHZEITEN
+========================== */
+
+.schedule{
+    width:100%;
+    max-width:760px;
+    border-collapse:separate;
+    border-spacing:0;
+    background:#ffffff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+}
+
+.schedule th,
+.schedule td{
+    padding:15px 22px;
+    text-align:left;
+}
+
+.schedule th{
+    background:var(--green);
+    color:#ffffff;
+    font-weight:600;
+    font-size:.95rem;
+}
+
+.schedule td{
+    border-top:1px solid var(--line);
+    font-variant-numeric:tabular-nums;
+}
+
+.schedule tr:nth-child(even) td{
+    background:var(--bg-soft);
+}
+
+.schedule td:first-child{
+    font-weight:600;
+    color:var(--green-dark);
+}
+
+.notice{
+    max-width:760px;
+    margin-top:20px;
+    padding:14px 20px;
+    background:var(--green-tint);
+    border-left:4px solid var(--green);
+    border-radius:0 8px 8px 0;
+    color:var(--green-dark);
+    font-size:.95rem;
+}
+
+/* ==========================
+   TEAM
+========================== */
+
+.team-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px, 1fr));
+    gap:20px;
+}
+
+.member{
+    background:#ffffff;
+    border:1px solid var(--line);
+    border-top:3px solid var(--green);
+    border-radius:var(--radius);
+    padding:24px;
+}
+
+.member h3{
+    margin-bottom:4px;
+}
+
+.member p{
+    color:var(--muted);
+    font-size:.95rem;
+}
+
+/* ==========================
+   KONTAKT
+========================== */
+
+.contact-box{
+    max-width:520px;
+    background:#ffffff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:32px;
+    box-shadow:var(--shadow);
+}
+
+.contact-box p{
+    margin-bottom:14px;
+}
+
+.contact-box p:last-child{
+    margin-bottom:0;
+}
+
+.contact-box a{
+    font-weight:600;
+}
+
+.contact-box a:hover{
+    text-decoration:underline;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+
+footer{
+    background:#10261b;
+    color:#b9cbc1;
+    padding:32px 0;
+    font-size:.92rem;
+}
+
+footer .container{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+footer a{
+    color:#e3efe8;
+}
+
+footer a:hover{
+    text-decoration:underline;
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width:900px){
+
+    .hero-content{
+        flex-direction:column;
+        gap:40px;
+    }
+
+    .hero-image{
+        width:100%;
+    }
+
+    .info-bar .container{
+        grid-template-columns:1fr;
+        gap:14px;
+    }
+
+    .info-box,
+    .info-box:first-child{
+        padding:0;
+        border-left:0;
+    }
+
+}
+
+@media (max-width:700px){
+
+    .header .container{
+        flex-direction:column;
+        gap:8px;
+        padding:10px 0;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:2px;
+    }
+
+    nav a{
+        padding:7px 12px;
+    }
+
+    .section{
+        padding:60px 0;
+    }
+
+    .hero{
+        padding:48px 0 56px;
+    }
+
+    .schedule th,
+    .schedule td{
+        padding:12px 14px;
+    }
+
+    .contact-box{
+        padding:24px;
+    }
+
+    html{
+        scroll-padding-top:130px;
+    }
+
+}
+
+@media (prefers-reduced-motion:reduce){
+
+    html{
+        scroll-behavior:auto;
+    }
+
+    *{
+        transition:none !important;
+    }
+
+}
+
+/* ==========================
+   SPRECHZEITEN: ZWEI TABELLEN NEBENEINANDER
+========================== */
+
+.hours-grid{
+    display:grid;
+    grid-template-columns:3fr 2fr;
+    gap:28px;
+    align-items:start;
+}
+
+.hours-grid .schedule{
+    max-width:none;
+}
+
+.hours-block h3{
+    font-size:1.15rem;
+    color:var(--green-dark);
+    margin-bottom:14px;
+}
+
+.section.light .notice{
+    max-width:none;
+}
+
+@media (max-width:900px){
+
+    .hours-grid{
+        grid-template-columns:1fr;
+        gap:32px;
+    }
+
+}
